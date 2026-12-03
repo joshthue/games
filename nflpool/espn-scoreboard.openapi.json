@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ESPN NFL scoreboard (nflpool)",
+    "version": "1.0.0",
+    "description": "ESPN's public, unauthenticated NFL scoreboard. Used by nflpool's nightly score sync (a Claude scheduled task calling Retool). Never pass dates= : with it ESPN returns a stale schedule snapshot instead of live state."
+  },
+  "servers": [
+    { "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl" }
+  ],
+  "paths": {
+    "/scoreboard": {
+      "get": {
+        "operationId": "getScoreboard",
+        "summary": "NFL scoreboard for one week",
+        "parameters": [
+          {
+            "name": "seasontype",
+            "in": "query",
+            "required": false,
+            "description": "1 = preseason, 2 = regular season, 3 = postseason",
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "week",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoreboard",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "additionalProperties": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
